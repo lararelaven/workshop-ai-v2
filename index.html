@@ -89,9 +89,9 @@
                     <h2 class="text-xl font-bold text-gray-900 mb-2">Dagens Agenda (2h)</h2>
                     <p class="text-sm text-gray-500">Ett fokuserat pass med betoning på eget arbete i ämneslag.</p>
                     <ul class="mt-4 space-y-2 text-sm text-gray-600">
-                        <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-gray-800"></span> Uppvärmning & Forskning (10 min)</li>
-                        <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-600"></span> NotebookLM Genomgång (10 min)</li>
-                        <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-600"></span> Ämneslag / Eget arbete (90 min)</li>
+                        <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-gray-800"></span> Uppvärmning & Forskning (15 min)</li>
+                        <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-600"></span> NotebookLM Genomgång (15 min)</li>
+                        <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-600"></span> Ämneslag / Eget arbete (80 min)</li>
                         <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-green-600"></span> Återsamling (10 min)</li>
                     </ul>
                 </div>
@@ -107,7 +107,7 @@
                 <div class="step-circle bg-gray-800">1</div>
                 <div>
                     <h2 class="text-2xl font-bold text-gray-900">Uppvärmning & Resursbank</h2>
-                    <span class="text-sm font-medium text-gray-500">Tid: 10 minuter</span>
+                    <span class="text-sm font-medium text-gray-500">Tid: 15 minuter</span>
                 </div>
             </div>
             
@@ -252,7 +252,7 @@ Ge mig ett utkast till feedback enligt modellen "Two stars and a wish":
                 <div class="step-circle bg-blue-600">2</div>
                 <div>
                     <h2 class="text-2xl font-bold text-gray-900">Presentationer med NotebookLM</h2>
-                    <span class="text-sm font-medium text-gray-500">Tid: 10 minuter (Genomgång)</span>
+                    <span class="text-sm font-medium text-gray-500">Tid: 15 minuter (Genomgång)</span>
                 </div>
             </div>
 
@@ -381,6 +381,31 @@ Ge mig ett utkast till feedback enligt modellen "Two stars and a wish":
                                     </summary>
                                     <div class="p-2 border-t border-gray-200 bg-gray-50 relative">
                                         <pre class="prompt-block text-[10px] p-2 m-0 bg-transparent border-none">Använd en design baserad på 'Glassmorphism' (frostat glas-effekt). Mjuka, transparenta kort ovanpå abstrakta bakgrunder.</pre>
+                                        <button class="absolute top-1 right-1 p-1 text-gray-500 hover:text-blue-600" onclick="copyText(this)"><i data-lucide="copy" class="w-3 h-3"></i></button>
+                                    </div>
+                                </details>
+
+                                <details class="group bg-white rounded border border-gray-200">
+                                    <summary class="p-2 font-medium text-gray-700 cursor-pointer text-xs flex justify-between hover:bg-gray-50">
+                                        Skapa egna stilar (Prompt-generator)
+                                        <i data-lucide="chevron-down" class="w-3 h-3 transition group-open:rotate-180"></i>
+                                    </summary>
+                                    <div class="p-2 border-t border-gray-200 bg-gray-50 relative">
+                                        <pre class="prompt-block text-[10px] p-2 m-0 bg-transparent border-none">Agera som en Senior Art Director och expert på presentationsdesign.
+Jag behöver 5 nya, unika "style prompts" som jag kan använda för att generera presentationer eller bilder.
+Instruktioner:
+
+Analysera formatet: Titta på exemplen nedan. Notera hur de beskriver ljus, textur, färgpalett och känsla.
+Skapa nytt: Ta fram 5 helt nya stilar som skiljer sig markant från exemplen och från varandra. Var kreativ (t.ex. tänk Brutalism, Bauhaus, Cyberpunk, Nature-tech, Minimalistisk Swiss Style, etc.).
+Målgrupp: Stilarna ska vara visuellt tilltalande och professionella nog för en utbildningsmiljö (gymnasiet), men får gärna vara vågade.
+Här är referensexemplen (kopiera INTE dessa stilar, använd bara strukturen):
+
+"Skapa en presentation i modern stil med mörkt tema. Den skall tilltala elever som går på gymnasiet utan att tappa det professionella utseendet."
+"Lekfull 80-talsestetik. Pixel-art element, pastellfärger mot mörk bakgrund och geometriska mönster. Nostalgisk men modern känsla."
+"Skapa en presentation i mjuk, pedagogisk 'akvarell-stil'. Bakgrunden ska kännas som lätt texturerat papper (off-white). Använd handmålade illustrationer. Färgskalan ska vara jordnära och dämpad."
+"Futuristisk 'High-Tech'-estetik med mörkt tema (Dark Mode). Använd djupsvart bakgrund med starka neon-accenter i 'Electric Cyan' och guld."
+"Använd en design baserad på 'Glassmorphism' (frostat glas-effekt). Mjuka, transparenta kort ovanpå abstrakta bakgrunder."
+Output: Ge mig endast listan på de 5 nya promptarna.</pre>
                                         <button class="absolute top-1 right-1 p-1 text-gray-500 hover:text-blue-600" onclick="copyText(this)"><i data-lucide="copy" class="w-3 h-3"></i></button>
                                     </div>
                                 </details>
@@ -585,7 +610,7 @@ Läsbarhet: Anpassa textmängd och typografi så att det är tydligt även läng
                 <div class="step-circle bg-red-600">3</div>
                 <div>
                     <h2 class="text-2xl font-bold text-gray-900">Arbete i Ämneslag (Restaurangen)</h2>
-                    <span class="text-sm font-medium text-gray-500">Tid: 90 minuter (1.5 h)</span>
+                    <span class="text-sm font-medium text-gray-500">Tid: 80 minuter</span>
                 </div>
             </div>
             
@@ -623,6 +648,16 @@ Läsbarhet: Anpassa textmängd och typografi så att det är tydligt även läng
                             <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
                                 <strong class="text-teal-700 block mb-2">Metod B: <a href="https://www.quizlabbet.se" target="_blank" class="underline hover:text-teal-900">Quizlabbet.se</a></strong>
                                 <p class="text-xs text-gray-500 mb-2">Generera kod med en prompt, importera till Quizlabbet för ett färdigt spel.</p>
+                                
+                                <div class="mt-3 pt-3 border-t border-gray-200 text-xs text-gray-600">
+                                    <strong class="block text-teal-800 mb-1">Guide: Lagmansgymnasiet</strong>
+                                    <ol class="list-decimal list-inside space-y-1 mb-2">
+                                        <li>Gå till <strong>"Min Skola"</strong>.</li>
+                                        <li>Anslut med kod: <code class="bg-white px-1 rounded border">LAGMAN2025</code></li>
+                                        <li>Skapa/Gå med i <strong>Ämnesgrupper</strong>.</li>
+                                    </ol>
+                                    <p class="italic text-[10px]">För att dela: Redigera quiz (pennan) -> Välj "Publicera i Skola".</p>
+                                </div>
                             </div>
                         </div>
 
@@ -709,8 +744,51 @@ Läsbarhet: Anpassa textmängd och typografi så att det är tydligt även läng
             </div>
         </section>
 
+        <!-- BONUS: LEKTIONSPLANERING (NY) -->
+        <section id="bonus-lesson" class="opacity-80 hover:opacity-100 transition mt-12">
+             <div class="section-card bg-orange-50 border-orange-200 p-4">
+                <h3 class="text-sm font-bold text-orange-900 mb-2 flex items-center">
+                    <i data-lucide="book-open-check" class="w-4 h-4 mr-2"></i> Bonus: Lektionsplaneraren
+                </h3>
+                <p class="text-xs text-orange-800 mb-2">Behöver du en strukturerad lektionsplan? Kopiera denna prompt:</p>
+                <div class="relative">
+                    <pre class="prompt-block bg-white border-orange-400 text-[10px] p-2">Agera som en expertpedagog och ämnesdidaktiker specialiserad på [ditt ämne]. Ditt uppdrag är att skapa en lektionsplanering för gymnasiet som håller högsta kvalitet.
+
+Fyll i informationen nedan:
+Kurs: [t.ex. Matematik 2b]
+Tema: [t.ex. Logaritmer]
+Målgrupp & Förkunskaper: [t.ex. Åk 1, Teknik. Goda förkunskaper i potenser, men ovana vid problemlösning]
+Tidsram: [t.ex. 60 minuter]
+Centralt innehåll/Syfte (från ämnesplan): [Klistra in eller beskriv kort]
+
+Skapa en lektionsplanering strukturerad enligt följande (anpassa tidsåtgången proportionerligt efter min tidsram):
+
+1. **Lärandemål & Koppling:**
+   - 1-2 konkreta mål (Vad ska eleven kunna göra/förstå?)
+   - Kort koppling till det centrala innehållet.
+
+2. **Start (ca 15% av tiden):**
+   - En "hook" eller intresseväckande fråga som aktiverar förförståelse.
+
+3. **Huvudmoment (ca 65% av tiden):**
+   - **Genomgång:** Stolpar för vad som ska förklaras (inkludera en relevant metafor eller analogi).
+   - **Aktivitet:** En aktivitet som främjar aktivt lärande (t.ex. problemlösning, kodning, diskussion).
+   - **Differentiering:** Ge två konkreta förslag:
+     a) Stöttning för elever som kör fast.
+     b) Utmaning för elever som blir klara fort ("High ceiling").
+
+4. **Avslut (ca 20% av tiden):**
+   - Sammanfattning av kärnan.
+   - **Exit Ticket:** Skapa 3 skarpa flervalsfrågor som testar förståelse (inte bara minne), med facit och kort förklaring till varför rätt svar är rätt.</pre>
+                    <button class="absolute top-1 right-1 p-1 hover:bg-orange-100 rounded transition" title="Kopiera" onclick="copyText(this)">
+                        <i data-lucide="copy" class="w-3 h-3 text-orange-600"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
         <!-- BONUS: MATRISER -->
-        <section id="bonus" class="opacity-80 hover:opacity-100 transition">
+        <section id="bonus" class="opacity-80 hover:opacity-100 transition mt-6">
              <div class="section-card bg-yellow-50 border-yellow-200 p-4">
                 <h3 class="text-sm font-bold text-yellow-900 mb-2 flex items-center">
                     <i data-lucide="star" class="w-4 h-4 mr-2"></i> Bonus: Matris-generatorn
@@ -817,9 +895,9 @@ Läsbarhet: Anpassa textmängd och typografi så att det är tydligt även läng
         const workshopChart = new Chart(ctx, {
             type: 'doughnut',
             data: {
-                labels: ['Intro & Forskning (10m)', 'NotebookLM (10m)', 'Ämneslag (90m)', 'Återsamling (10m)'],
+                labels: ['Intro & Forskning (15m)', 'NotebookLM (15m)', 'Ämneslag (80m)', 'Återsamling (10m)'],
                 datasets: [{
-                    data: [10, 10, 90, 10],
+                    data: [15, 15, 80, 10],
                     backgroundColor: ['#1f2937', '#2563eb', '#dc2626', '#16a34a'],
                     borderWidth: 0,
                     hoverOffset: 4
