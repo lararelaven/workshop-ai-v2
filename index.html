@@ -418,6 +418,164 @@ Ge mig ett utkast till feedback enligt modellen "Two stars and a wish":
                         </div>
                     </div>
                 </div>
+
+                <!-- BONUS: CANVAS (UPDATED) -->
+                <div class="mt-8 border-l-4 border-purple-400 pl-4 bg-purple-50 p-4 rounded-r-lg">
+                    <h4 class="text-lg font-bold text-purple-900 mb-2 flex items-center">
+                        <i data-lucide="palette" class="w-5 h-5 mr-2"></i>
+                        Bonus: Skapa i Canvas-läge (Gemini)
+                    </h4>
+                    <p class="text-sm text-gray-700 mb-4">
+                        Vill du hellre arbeta i Gemini och exportera direkt till Google Slides? Använd Canvas-läget och klicka fram en komplett "Art Director"-prompt för din önskade stil:
+                    </p>
+                    
+                    <div class="space-y-3">
+                        <details class="group bg-white rounded border border-purple-200">
+                            <summary class="p-2 font-medium text-purple-800 cursor-pointer text-sm flex justify-between hover:bg-purple-100">
+                                Modern & Professionell
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-purple-500 transition group-open:rotate-180"></i>
+                            </summary>
+                            <div class="p-3 border-t border-purple-100 bg-white relative">
+                                <pre class="prompt-block text-xs md:text-sm">Du är en expert på visuell kommunikation, pedagogik och Art Direction. Din uppgift är att strukturera och designa en professionell presentation på cirka 15 slides baserat på informationen nedan.
+
+INPUT-DATA:
+Ämne: [ÄMNE]
+Målgrupp: Svenska gymnasieelever
+Källmaterial: [Bifogat]
+
+DESIGNVISION (AI agerar Art Director):
+Du har fria händer att utforma den visuella upplevelsen, men sikta på följande känsla:
+Atmosfär: 'Dark Mode'
+Färgpalett: Välj en sammanhållen, professionell palett.
+Layout: Variera layouten dynamiskt för att hålla intresset uppe. Använd din expertis för att avgöra när en bild, ett diagram eller en kraftfull rubrik bäst förmedlar budskapet.
+
+INSTRUKTIONER:
+Kuratering: Analysera källmaterialet och skapa en engagerande röd tråd över ca 15 slides.
+Variation: Mixa fritt mellan fakta, reflektionsfrågor, case-studies och visuella pauser.
+Läsbarhet: Anpassa textmängd och typografi så att det är tydligt även längst bak i ett klassrum. Undvik 'walls of text'.</pre>
+                                <button class="absolute top-2 right-2 p-1 hover:bg-purple-100 rounded transition" onclick="copyText(this)">
+                                    <i data-lucide="copy" class="w-4 h-4 text-purple-600"></i>
+                                </button>
+                            </div>
+                        </details>
+
+                        <details class="group bg-white rounded border border-purple-200">
+                            <summary class="p-2 font-medium text-purple-800 cursor-pointer text-sm flex justify-between hover:bg-purple-100">
+                                Retro / Lekfull
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-purple-500 transition group-open:rotate-180"></i>
+                            </summary>
+                            <div class="p-3 border-t border-purple-100 bg-white relative">
+                                <pre class="prompt-block text-xs md:text-sm">Du är en expert på visuell kommunikation, pedagogik och Art Direction. Din uppgift är att strukturera och designa en professionell presentation på cirka 15 slides baserat på informationen nedan.
+
+INPUT-DATA:
+Ämne: [ÄMNE]
+Målgrupp: Svenska gymnasieelever
+Källmaterial: [Bifogat]
+
+DESIGNVISION (AI agerar Art Director):
+Du har fria händer att utforma den visuella upplevelsen, men sikta på följande känsla:
+Atmosfär: Lekfull 80-talsestetik.
+Färgpalett: Pastellfärger mot mörk bakgrund.
+Layout: Pixel-art element och geometriska mönster (trianglar, rutnät). Nostalgisk men modern känsla.
+
+INSTRUKTIONER:
+Kuratering: Analysera källmaterialet och skapa en engagerande röd tråd över ca 15 slides.
+Variation: Mixa fritt mellan fakta, reflektionsfrågor, case-studies och visuella pauser.
+Läsbarhet: Anpassa textmängd och typografi så att det är tydligt även längst bak i ett klassrum. Undvik 'walls of text'.</pre>
+                                <button class="absolute top-2 right-2 p-1 hover:bg-purple-100 rounded transition" onclick="copyText(this)">
+                                    <i data-lucide="copy" class="w-4 h-4 text-purple-600"></i>
+                                </button>
+                            </div>
+                        </details>
+
+                        <details class="group bg-white rounded border border-purple-200">
+                            <summary class="p-2 font-medium text-purple-800 cursor-pointer text-sm flex justify-between hover:bg-purple-100">
+                                Akvarell / Mjuk
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-purple-500 transition group-open:rotate-180"></i>
+                            </summary>
+                            <div class="p-3 border-t border-purple-100 bg-white relative">
+                                <pre class="prompt-block text-xs md:text-sm">Du är en expert på visuell kommunikation, pedagogik och Art Direction. Din uppgift är att strukturera och designa en professionell presentation på cirka 15 slides baserat på informationen nedan.
+
+INPUT-DATA:
+Ämne: [ÄMNE]
+Målgrupp: Svenska gymnasieelever
+Källmaterial: [Bifogat]
+
+DESIGNVISION (AI agerar Art Director):
+Du har fria händer att utforma den visuella upplevelsen, men sikta på följande känsla:
+Atmosfär: Mjuk, pedagogisk 'akvarell-stil'.
+Layout: Bakgrunden ska kännas som lätt texturerat papper (off-white). Använd handmålade illustrationer.
+Färgpalett: Jordnära och dämpad.
+
+INSTRUKTIONER:
+Kuratering: Analysera källmaterialet och skapa en engagerande röd tråd över ca 15 slides.
+Variation: Mixa fritt mellan fakta, reflektionsfrågor, case-studies och visuella pauser.
+Läsbarhet: Anpassa textmängd och typografi så att det är tydligt även längst bak i ett klassrum. Undvik 'walls of text'.</pre>
+                                <button class="absolute top-2 right-2 p-1 hover:bg-purple-100 rounded transition" onclick="copyText(this)">
+                                    <i data-lucide="copy" class="w-4 h-4 text-purple-600"></i>
+                                </button>
+                            </div>
+                        </details>
+
+                        <details class="group bg-white rounded border border-purple-200">
+                            <summary class="p-2 font-medium text-purple-800 cursor-pointer text-sm flex justify-between hover:bg-purple-100">
+                                High-Tech / Futuristisk
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-purple-500 transition group-open:rotate-180"></i>
+                            </summary>
+                            <div class="p-3 border-t border-purple-100 bg-white relative">
+                                <pre class="prompt-block text-xs md:text-sm">Du är en expert på visuell kommunikation, pedagogik och Art Direction. Din uppgift är att strukturera och designa en professionell presentation på cirka 15 slides baserat på informationen nedan.
+
+INPUT-DATA:
+Ämne: [ÄMNE]
+Målgrupp: Svenska gymnasieelever
+Källmaterial: [Bifogat]
+
+DESIGNVISION (AI agerar Art Director):
+Du har fria händer att utforma den visuella upplevelsen, men sikta på följande känsla:
+Atmosfär: Futuristisk 'High-Tech'-estetik med mörkt tema (Dark Mode).
+Färgpalett: Djupsvart bakgrund med starka neon-accenter i 'Electric Cyan' och guld.
+Layout: Skarpa linjer och teknisk känsla.
+
+INSTRUKTIONER:
+Kuratering: Analysera källmaterialet och skapa en engagerande röd tråd över ca 15 slides.
+Variation: Mixa fritt mellan fakta, reflektionsfrågor, case-studies och visuella pauser.
+Läsbarhet: Anpassa textmängd och typografi så att det är tydligt även längst bak i ett klassrum. Undvik 'walls of text'.</pre>
+                                <button class="absolute top-2 right-2 p-1 hover:bg-purple-100 rounded transition" onclick="copyText(this)">
+                                    <i data-lucide="copy" class="w-4 h-4 text-purple-600"></i>
+                                </button>
+                            </div>
+                        </details>
+
+                        <details class="group bg-white rounded border border-purple-200">
+                            <summary class="p-2 font-medium text-purple-800 cursor-pointer text-sm flex justify-between hover:bg-purple-100">
+                                Glassmorphism
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-purple-500 transition group-open:rotate-180"></i>
+                            </summary>
+                            <div class="p-3 border-t border-purple-100 bg-white relative">
+                                <pre class="prompt-block text-xs md:text-sm">Du är en expert på visuell kommunikation, pedagogik och Art Direction. Din uppgift är att strukturera och designa en professionell presentation på cirka 15 slides baserat på informationen nedan.
+
+INPUT-DATA:
+Ämne: [ÄMNE]
+Målgrupp: Svenska gymnasieelever
+Källmaterial: [Bifogat]
+
+DESIGNVISION (AI agerar Art Director):
+Du har fria händer att utforma den visuella upplevelsen, men sikta på följande känsla:
+Atmosfär: Trendig och modern.
+Layout: Använd en design baserad på 'Glassmorphism' (frostat glas-effekt). Mjuka, transparenta kort ovanpå abstrakta bakgrunder.
+Färgpalett: Mjuka övergångar och transparens.
+
+INSTRUKTIONER:
+Kuratering: Analysera källmaterialet och skapa en engagerande röd tråd över ca 15 slides.
+Variation: Mixa fritt mellan fakta, reflektionsfrågor, case-studies och visuella pauser.
+Läsbarhet: Anpassa textmängd och typografi så att det är tydligt även längst bak i ett klassrum. Undvik 'walls of text'.</pre>
+                                <button class="absolute top-2 right-2 p-1 hover:bg-purple-100 rounded transition" onclick="copyText(this)">
+                                    <i data-lucide="copy" class="w-4 h-4 text-purple-600"></i>
+                                </button>
+                            </div>
+                        </details>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -504,6 +662,28 @@ Ge mig ett utkast till feedback enligt modellen "Two stars and a wish":
                                     <button class="mt-2 text-xs text-blue-600 font-bold hover:underline" onclick="copyText(this)">Kopiera prompt</button>
                                 </div>
                             </details>
+
+                            <details class="group bg-white rounded border border-gray-200">
+                                <summary class="p-2 font-medium text-gray-700 cursor-pointer text-xs hover:bg-gray-50 flex justify-between">
+                                    Alternativ 4: Mattequiz med LaTeX (12 frågor)
+                                    <i data-lucide="chevron-down" class="w-4 h-4 transition group-open:rotate-180"></i>
+                                </summary>
+                                <div class="p-2 border-t border-gray-200 bg-gray-50">
+                                    <pre class="prompt-block text-[10px]">Agera som en expertlärare i matematik på gymnasiet. Skapa ett JSON-objekt för ett matte-quiz med 12 frågor om [ÄMNE]. Använd LaTeX för matematiska formler. Omgiv inline-formler med $...$ och block-formler med $$...$$. Exempel: $x^2$ eller $$\frac{a}{b}$$. Prioritera matematik, nyckelord och korta fraser framför fullständiga meningar. Alla alternativ (rätt och fel) ska ha samma språkliga stil och längd. Felaktiga svar ska vara rimliga missuppfattningar, inga uppenbara "fyllnadsalternativ". Utdataformat: Svara endast med JSON-objektet (inget övrigt prat), strikt enligt denna struktur: {"title": "Mattequiz", "questions": [{"question": "Fråga?", "options": ["Alt 1", "Alt 2", "Alt 3", "Alt 4"], "correctAnswerIndex": 0, "explanation": "Kort förklaring"}]}</pre>
+                                    <button class="mt-2 text-xs text-blue-600 font-bold hover:underline" onclick="copyText(this)">Kopiera prompt</button>
+                                </div>
+                            </details>
+
+                            <details class="group bg-white rounded border border-gray-200">
+                                <summary class="p-2 font-medium text-gray-700 cursor-pointer text-xs hover:bg-gray-50 flex justify-between">
+                                    Alternativ 5: Matte Sant/Falskt med LaTeX (16 frågor)
+                                    <i data-lucide="chevron-down" class="w-4 h-4 transition group-open:rotate-180"></i>
+                                </summary>
+                                <div class="p-2 border-t border-gray-200 bg-gray-50">
+                                    <pre class="prompt-block text-[10px]">Agera som en expertlärare i matematik på gymnasiet. Skapa ett JSON-objekt för ett quiz med 16 frågor. Skapa frågor av typen Sant eller Falskt. Varje fråga ska vara ett påstående. Använd LaTeX för matematiska formler. Omgiv inline-formler med $...$ och block-formler med $$...$$. Exempel: $x^2$ eller $$\frac{a}{b}$$. Svarsalternativen MÅSTE vara exakt ["Sant", "Falskt"]. Strukturen måste vara strikt enligt följande format: {"title": "Titel", "questions": [{"question": "Fråga?", "options": ["Alt 1", "Alt 2", "Alt 3", "Alt 4"], "correctAnswerIndex": 0, "explanation": "Kort förklaring"}]}. Svara med endast JSON-objektet. Inget annat.</pre>
+                                    <button class="mt-2 text-xs text-blue-600 font-bold hover:underline" onclick="copyText(this)">Kopiera prompt</button>
+                                </div>
+                            </details>
                         </div>
                     </div>
                 </div>
@@ -538,6 +718,22 @@ Ge mig ett utkast till feedback enligt modellen "Two stars and a wish":
                 <p class="text-xs text-yellow-800 mb-2">Behöver du en bedömningsmatris? Kopiera denna prompt:</p>
                 <div class="relative">
                     <pre class="prompt-block bg-white border-yellow-400 text-[10px] p-2">Skapa en bedömningsmatris för uppgiften: [BESKRIV UPPGIFT]. Nivåer: E, C, A. Formatera som en tabell. Språket ska vara riktat till eleven (Du-tilltal) och vara konkret.</pre>
+                    <button class="absolute top-1 right-1 p-1 hover:bg-gray-100 rounded transition" title="Kopiera" onclick="copyText(this)">
+                        <i data-lucide="copy" class="w-3 h-3"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BONUS: YOUTUBE -->
+        <section id="bonus-youtube" class="opacity-80 hover:opacity-100 transition mt-6">
+             <div class="section-card bg-red-50 border-red-200 p-4">
+                <h3 class="text-sm font-bold text-red-900 mb-2 flex items-center">
+                    <i data-lucide="youtube" class="w-4 h-4 mr-2"></i> Bonus: Youtube-analys i Gemini
+                </h3>
+                <p class="text-xs text-red-800 mb-2">Få ut information snabbt från videoklipp. Klistra in länken i Gemini och använd denna prompt:</p>
+                <div class="relative">
+                    <pre class="prompt-block bg-white border-red-400 text-[10px] p-2">[Youtubelänk]. Titta på det här klippet och extrahera alla funktioner som nämns, organiserade efter kategori. Automation, rapportering och integrationer. Inkludera tidsstämplar.</pre>
                     <button class="absolute top-1 right-1 p-1 hover:bg-gray-100 rounded transition" title="Kopiera" onclick="copyText(this)">
                         <i data-lucide="copy" class="w-3 h-3"></i>
                     </button>
