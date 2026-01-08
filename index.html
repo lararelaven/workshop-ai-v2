@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="sv" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop: AI för Faktisk Nytta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            color: #1f2937;
+        }
+        h1, h2, h3 {
+            letter-spacing: -0.025em;
+        }
+        .prompt-block {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #e5e7eb; /* Gray-200 */
+            border-left: 4px solid #4b5563; /* Gray-600 */
+            color: #111827;
+            white-space: pre-wrap;
+            word-break: break-word;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        .section-card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e5e7eb;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .step-circle {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1 bg-gray-200 z-50">
+        <div class="h-full bg-blue-600 w-0" id="scroll-progress"></div>
+    </div>
+
+    <div class="container mx-auto max-w-5xl p-4 sm:p-6 lg:p-8">
+
+        <!-- Header -->
+        <header class="text-center py-8 md:py-12">
+            <div class="inline-block p-3 bg-blue-100 rounded-full mb-4">
+                <i data-lucide="wrench" class="w-8 h-8 text-blue-600"></i>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 tracking-tight">
+                AI i Vardagen: <span class="text-blue-600">Faktisk Nytta</span>
+            </h1>
+        </header>
+
+        <!-- Overview Chart (Compact) -->
+        <section id="overview" class="mb-12">
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="w-full md:w-1/3">
+                    <h2 class="text-xl font-bold text-gray-900 mb-2">Dagens Agenda (2h)</h2>
+                    <p class="text-sm text-gray-500">Ett fokuserat pass med betoning på eget arbete i ämneslag.</p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-gray-800"></span> Uppvärmning & Forskning (10 min)</li>
+                        <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-600"></span> NotebookLM Genomgång (10 min)</li>
+                        <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-600"></span> Ämneslag / Eget arbete (90 min)</li>
+                        <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-green-600"></span> Återsamling (10 min)</li>
+                    </ul>
+                </div>
+                <div class="relative h-48 w-full md:w-1/2">
+                    <canvas id="workshopChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEL 1: INTRO & FORSKNING -->
+        <section id="part1">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="step-circle bg-gray-800">1</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Uppvärmning & Resursbank</h2>
+                    <span class="text-sm font-medium text-gray-500">Tid: 10 minuter</span>
+                </div>
+            </div>
+            
+            <div class="section-card">
+                <!-- Uppvärmning -->
+                <div class="mb-8 border-b border-gray-200 pb-8">
+                    <h3 class="text-lg font-bold mb-3 flex items-center gap-2">
+                        <i data-lucide="zap" class="text-yellow-500 w-5 h-5"></i>
+                        Snabbkoll: "Begrepps-DJ"
+                    </h3>
+                    <p class="text-gray-600 mb-4 text-sm">
+                        Hur man förklarar samma sak på tre olika nivåer med ett enda klick.
+                    </p>
+                    <div class="relative">
+                        <pre class="prompt-block text-xs">Du är en expertpedagog. Förklara begreppet [DITT BEGREPP] för dessa tre målgrupper:
+1. En 5-åring (använd liknelser med leksaker eller djur).
+2. En stressad gymnasieelev som vill ha "the basics" för att klara provet imorgon.
+3. En kollega (lärare) där du använder korrekt fackspråk och kopplar till läroplanen.</pre>
+                        <button class="absolute top-2 right-2 p-2 hover:bg-gray-300 rounded transition" title="Kopiera" onclick="copyText(this)">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Forsknings-prompts (Expanderbara) -->
+                <div>
+                    <h3 class="text-lg font-bold mb-3 flex items-center gap-2">
+                        <i data-lucide="book-open" class="text-indigo-600 w-5 h-5"></i>
+                        Resursbank: Forskning möter Praktik
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-4">
+                        Fem "Power-prompts" att använda när ni skapar material senare.
+                    </p>
+
+                    <div class="space-y-3">
+                        <!-- Prompt 1 -->
+                        <details class="group border border-gray-200 rounded bg-gray-50">
+                            <summary class="flex items-center justify-between p-3 cursor-pointer list-none text-sm font-medium text-gray-800">
+                                1. Spaced Repetition (Repetitionsplan)
+                                <i data-lucide="chevron-down" class="w-4 h-4 transition group-open:rotate-180"></i>
+                            </summary>
+                            <div class="p-3 border-t border-gray-200 bg-white">
+                                <pre class="prompt-block text-xs">Agera som en expert på kognitionsvetenskap och lärande. 
+Ämne: [DITT ÄMNE/MOMENT]
+Målgrupp: [ÅRSKURS/PROGRAM]
+
+Skapa en plan för 'Spaced Repetition' för de kommande 4 veckorna.
+Output ska vara en tabell med kolumnerna:
+1. Tidpunkt (Vecka 1, Vecka 2, Vecka 4).
+2. Aktivitet (En konkret, kort övning på max 5 min).
+3. "Exit Ticket"-fråga (En fråga som avslöjar missuppfattningar).
+
+Krav: Frågorna får INTE vara Ja/Nej-frågor. De ska kräva att eleven motiverar sitt svar.</pre>
+                                <button class="mt-2 text-xs text-blue-600 font-bold hover:underline" onclick="copyText(this)">Kopiera prompt</button>
+                            </div>
+                        </details>
+
+                        <!-- Prompt 2 -->
+                        <details class="group border border-gray-200 rounded bg-gray-50">
+                            <summary class="flex items-center justify-between p-3 cursor-pointer list-none text-sm font-medium text-gray-800">
+                                2. Aktivt Lärande (Case/Scenario)
+                                <i data-lucide="chevron-down" class="w-4 h-4 transition group-open:rotate-180"></i>
+                            </summary>
+                            <div class="p-3 border-t border-gray-200 bg-white">
+                                <pre class="prompt-block text-xs">Jag har en faktatext/område om: [HÄNDELSE/FENOMEN]
+Mål: Eleverna ska inte bara minnas fakta, utan applicera den.
+
+Skapa ett rollspels-scenario eller ett "Case" där eleverna måste lösa ett problem med hjälp av kunskapen.
+Inkludera:
+1. En "Hook" (inledande situation som väcker intresse).
+2. Tydliga roller (vem är eleven? Vem är motparten?).
+3. En konkret slutprodukt (vad ska de lämna in/framföra?).
+4. En "Twist" (en komplikation som tvingar dem att tänka nytt).</pre>
+                                <button class="mt-2 text-xs text-blue-600 font-bold hover:underline" onclick="copyText(this)">Kopiera prompt</button>
+                            </div>
+                        </details>
+
+                        <!-- Prompt 3 -->
+                        <details class="group border border-gray-200 rounded bg-gray-50">
+                            <summary class="flex items-center justify-between p-3 cursor-pointer list-none text-sm font-medium text-gray-800">
+                                3. Metakognition (Reflektion)
+                                <i data-lucide="chevron-down" class="w-4 h-4 transition group-open:rotate-180"></i>
+                            </summary>
+                            <div class="p-3 border-t border-gray-200 bg-white">
+                                <pre class="prompt-block text-xs">Vi har precis avslutat ett moment om [MOMENT].
+Generera 3 reflekterande frågor som eleven ska svara på individuellt.
+
+Syftet är metakognition. Frågorna ska hjälpa eleven att identifiera:
+1. Vilken strategi som fungerade bäst för dem.
+2. Var de fastnade och hur de kom loss (Grit).
+3. Vad de skulle gjort annorlunda om de fick göra om uppgiften.
+
+Tonen ska vara uppmuntrande men krävande.</pre>
+                                <button class="mt-2 text-xs text-blue-600 font-bold hover:underline" onclick="copyText(this)">Kopiera prompt</button>
+                            </div>
+                        </details>
+
+                        <!-- Prompt 4 -->
+                        <details class="group border border-gray-200 rounded bg-gray-50">
+                            <summary class="flex items-center justify-between p-3 cursor-pointer list-none text-sm font-medium text-gray-800">
+                                4. NPF-anpassning & Struktur
+                                <i data-lucide="chevron-down" class="w-4 h-4 transition group-open:rotate-180"></i>
+                            </summary>
+                            <div class="p-3 border-t border-gray-200 bg-white">
+                                <pre class="prompt-block text-xs">Här är en instruktion till en uppgift: [KLISTRA IN INSTRUKTION].
+
+Din uppgift är att göra den "NPF-vänlig" och tydlig.
+1. Bryt ner uppgiften i en numrerad steg-för-steg-lista.
+2. Estimera tidsåtgång för varje delsteg.
+3. Skapa en konkret "Definition of Done" (Checklista) så eleven vet exakt när hen är klar.
+4. Ta bort all onödig text som inte är direkt instruerande.</pre>
+                                <button class="mt-2 text-xs text-blue-600 font-bold hover:underline" onclick="copyText(this)">Kopiera prompt</button>
+                            </div>
+                        </details>
+
+                        <!-- Prompt 5 -->
+                        <details class="group border border-gray-200 rounded bg-gray-50">
+                            <summary class="flex items-center justify-between p-3 cursor-pointer list-none text-sm font-medium text-gray-800">
+                                5. Formativ Feedback
+                                <i data-lucide="chevron-down" class="w-4 h-4 transition group-open:rotate-180"></i>
+                            </summary>
+                            <div class="p-3 border-t border-gray-200 bg-white">
+                                <pre class="prompt-block text-xs">Agera som gymnasielärare i [ÄMNE].
+Här är en elevtext: [KLISTRA IN TEXT].
+Här är kriterierna vi bedömer mot: [KLISTRA IN/SKRIV KRITERIER].
+
+Ge mig ett utkast till feedback enligt modellen "Two stars and a wish":
+1. Identifiera två specifika styrkor kopplade direkt till kriterierna (citera gärna texten).
+2. Identifiera ett konkret utvecklingsområde. Förklara HUR eleven ska göra för att nå nästa nivå.
+3. Avsluta med en framåtsyftande fråga till eleven.</pre>
+                                <button class="mt-2 text-xs text-blue-600 font-bold hover:underline" onclick="copyText(this)">Kopiera prompt</button>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEL 2: NOTEBOOKLM -->
+        <section id="part2">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="step-circle bg-blue-600">2</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Presentationer med NotebookLM</h2>
+                    <span class="text-sm font-medium text-gray-500">Tid: 10 minuter (Genomgång)</span>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="flex justify-between items-center mb-6">
+                    <p class="text-gray-600 text-sm">Guide för att omvandla källmaterial till färdiga slides.</p>
+                    <a href="https://notebooklm.google.com" target="_blank" class="flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-1.5 rounded text-sm font-bold hover:bg-blue-100 transition">
+                        Gå till NotebookLM <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- STEG 1 -->
+                <div class="mb-8 border-l-4 border-blue-200 pl-4">
+                    <h4 class="text-lg font-bold text-blue-900 mb-2">Steg 1: Samla och Importera Källor</h4>
+                    <p class="text-sm text-gray-700 mb-3">För att NotebookLM ska kunna skapa något relevant måste vi ge den en kunskapsbas. Ju bättre källor, desto bättre resultat.</p>
+                    <p class="text-sm text-gray-700 mb-2 font-semibold">Gör så här:</p>
+                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-3">
+                        <li>Klicka på <strong>"Lägg till källa"</strong> (plustecknet) i vänstermenyn.</li>
+                        <li><strong>PDF/Text:</strong> Ladda upp kapitel från läroböcker eller artiklar.</li>
+                        <li><strong>Bilder:</strong> Ta foton av boksidor eller ladda upp screenshots från e-böcker.</li>
+                        <li><strong>Webb/YouTube:</strong> Klistra in länkar till relevanta webbsidor eller utbildningsvideos.</li>
+                        <li><strong>Kopierad text:</strong> Klistra in text direkt från urklipp.</li>
+                    </ul>
+                </div>
+
+                <!-- Källkritik (Pro-Tip) -->
+                <div class="mb-8 bg-yellow-50 border border-yellow-200 p-4 rounded-lg">
+                    <h4 class="text-sm font-bold text-yellow-900 mb-2 flex items-center">
+                        <i data-lucide="shield-check" class="w-4 h-4 mr-2"></i>
+                        Viktigt: Källkritik med AI
+                    </h4>
+                    <p class="text-xs text-gray-700 mb-2">Verifiera källor innan ni skapar presentationen:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                         <div class="bg-white p-2 rounded border border-yellow-100 relative">
+                            <span class="text-[10px] font-bold text-yellow-600 uppercase block mb-1">Granska</span>
+                            <pre class="text-[10px] whitespace-pre-wrap bg-transparent border-none p-0 m-0">skapa en tabell som visar varje källas publiceringsdatum, författarens meriter och typ av källa</pre>
+                            <button class="absolute top-1 right-1 p-1 text-gray-400 hover:text-blue-600" onclick="copyText(this)"><i data-lucide="copy" class="w-3 h-3"></i></button>
+                         </div>
+                         <div class="bg-white p-2 rounded border border-yellow-100 relative">
+                            <span class="text-[10px] font-bold text-yellow-600 uppercase block mb-1">Inflytande</span>
+                            <pre class="text-[10px] whitespace-pre-wrap bg-transparent border-none p-0 m-0">vilka av källorna är mest frekvent citerade eller refererade av andra källor</pre>
+                            <button class="absolute top-1 right-1 p-1 text-gray-400 hover:text-blue-600" onclick="copyText(this)"><i data-lucide="copy" class="w-3 h-3"></i></button>
+                         </div>
+                         <div class="bg-white p-2 rounded border border-yellow-100 relative">
+                            <span class="text-[10px] font-bold text-yellow-600 uppercase block mb-1">Syntes</span>
+                            <pre class="text-[10px] whitespace-pre-wrap bg-transparent border-none p-0 m-0">sammanfatta huvudbudskapen hos de fem mest omfattande källorna</pre>
+                            <button class="absolute top-1 right-1 p-1 text-gray-400 hover:text-blue-600" onclick="copyText(this)"><i data-lucide="copy" class="w-3 h-3"></i></button>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- STEG 2 -->
+                <div class="mb-8 border-l-4 border-blue-200 pl-4">
+                    <h4 class="text-lg font-bold text-blue-900 mb-2">Steg 2: Generera Presentationen</h4>
+                    <p class="text-sm text-gray-700 mb-3">Nu låter vi AI:n skapa ett första utkast baserat på dina källor.</p>
+                    <p class="text-sm text-gray-700 mb-2 font-semibold">Gör så här:</p>
+                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-3">
+                        <li>Titta under sektionen <strong>"Presentationer"</strong> (längst till höger).</li>
+                        <li>Klicka på <strong>pennan-symbolen</strong> (Skapa/Redigera).</li>
+                        <li>Du får nu två huvudval:</li>
+                        <ul class="list-disc list-inside ml-4 text-xs">
+                            <li><strong>Detaljerad:</strong> Skapar slides med mer text och djup.</li>
+                            <li><strong>Presentatör:</strong> Skapar mer visuella slides med talmanus/stolpar.</li>
+                        </ul>
+                    </ul>
+                </div>
+
+                <!-- STEG 3 -->
+                <div class="border-l-4 border-blue-200 pl-4">
+                    <h4 class="text-lg font-bold text-blue-900 mb-2">Steg 3: Styla och Anpassa (Prompting)</h4>
+                    <p class="text-sm text-gray-700 mb-4">Du kan ge instruktioner om både utseende och pedagogiskt upplägg. Skriv din instruktion i rutan "Instruktioner för presentation".</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Stil-prompts -->
+                        <div>
+                            <h5 class="text-sm font-bold text-gray-900 mb-3 uppercase tracking-wide">Stilbeskrivningar att prova:</h5>
+                            <div class="space-y-3">
+                                <details class="group bg-white rounded border border-gray-200">
+                                    <summary class="p-2 font-medium text-gray-700 cursor-pointer text-xs flex justify-between hover:bg-gray-50">
+                                        Modern & Professionell
+                                        <i data-lucide="chevron-down" class="w-3 h-3 transition group-open:rotate-180"></i>
+                                    </summary>
+                                    <div class="p-2 border-t border-gray-200 bg-gray-50 relative">
+                                        <pre class="prompt-block text-[10px] p-2 m-0 bg-transparent border-none">Skapa en presentation i modern stil med mörkt tema. Den skall tilltala elever som går på gymnasiet utan att tappa det professionella utseendet.</pre>
+                                        <button class="absolute top-1 right-1 p-1 text-gray-500 hover:text-blue-600" onclick="copyText(this)"><i data-lucide="copy" class="w-3 h-3"></i></button>
+                                    </div>
+                                </details>
+
+                                <details class="group bg-white rounded border border-gray-200">
+                                    <summary class="p-2 font-medium text-gray-700 cursor-pointer text-xs flex justify-between hover:bg-gray-50">
+                                        Retro / Lekfull
+                                        <i data-lucide="chevron-down" class="w-3 h-3 transition group-open:rotate-180"></i>
+                                    </summary>
+                                    <div class="p-2 border-t border-gray-200 bg-gray-50 relative">
+                                        <pre class="prompt-block text-[10px] p-2 m-0 bg-transparent border-none">Lekfull 80-talsestetik. Pixel-art element, pastellfärger mot mörk bakgrund och geometriska mönster. Nostalgisk men modern känsla.</pre>
+                                        <button class="absolute top-1 right-1 p-1 text-gray-500 hover:text-blue-600" onclick="copyText(this)"><i data-lucide="copy" class="w-3 h-3"></i></button>
+                                    </div>
+                                </details>
+
+                                <details class="group bg-white rounded border border-gray-200">
+                                    <summary class="p-2 font-medium text-gray-700 cursor-pointer text-xs flex justify-between hover:bg-gray-50">
+                                        Akvarell / Mjuk
+                                        <i data-lucide="chevron-down" class="w-3 h-3 transition group-open:rotate-180"></i>
+                                    </summary>
+                                    <div class="p-2 border-t border-gray-200 bg-gray-50 relative">
+                                        <pre class="prompt-block text-[10px] p-2 m-0 bg-transparent border-none">Skapa en presentation i mjuk, pedagogisk 'akvarell-stil'. Bakgrunden ska kännas som lätt texturerat papper (off-white). Använd handmålade illustrationer. Färgskalan ska vara jordnära och dämpad.</pre>
+                                        <button class="absolute top-1 right-1 p-1 text-gray-500 hover:text-blue-600" onclick="copyText(this)"><i data-lucide="copy" class="w-3 h-3"></i></button>
+                                    </div>
+                                </details>
+
+                                <details class="group bg-white rounded border border-gray-200">
+                                    <summary class="p-2 font-medium text-gray-700 cursor-pointer text-xs flex justify-between hover:bg-gray-50">
+                                        High-Tech / Futuristisk
+                                        <i data-lucide="chevron-down" class="w-3 h-3 transition group-open:rotate-180"></i>
+                                    </summary>
+                                    <div class="p-2 border-t border-gray-200 bg-gray-50 relative">
+                                        <pre class="prompt-block text-[10px] p-2 m-0 bg-transparent border-none">Futuristisk 'High-Tech'-estetik med mörkt tema (Dark Mode). Använd djupsvart bakgrund med starka neon-accenter i 'Electric Cyan' och guld.</pre>
+                                        <button class="absolute top-1 right-1 p-1 text-gray-500 hover:text-blue-600" onclick="copyText(this)"><i data-lucide="copy" class="w-3 h-3"></i></button>
+                                    </div>
+                                </details>
+
+                                <details class="group bg-white rounded border border-gray-200">
+                                    <summary class="p-2 font-medium text-gray-700 cursor-pointer text-xs flex justify-between hover:bg-gray-50">
+                                        Glassmorphism
+                                        <i data-lucide="chevron-down" class="w-3 h-3 transition group-open:rotate-180"></i>
+                                    </summary>
+                                    <div class="p-2 border-t border-gray-200 bg-gray-50 relative">
+                                        <pre class="prompt-block text-[10px] p-2 m-0 bg-transparent border-none">Använd en design baserad på 'Glassmorphism' (frostat glas-effekt). Mjuka, transparenta kort ovanpå abstrakta bakgrunder.</pre>
+                                        <button class="absolute top-1 right-1 p-1 text-gray-500 hover:text-blue-600" onclick="copyText(this)"><i data-lucide="copy" class="w-3 h-3"></i></button>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+
+                        <!-- Smarta Avslut -->
+                        <div>
+                            <h5 class="text-sm font-bold text-gray-900 mb-3 uppercase tracking-wide">Smarta Avslut:</h5>
+                            <div class="space-y-3">
+                                <div class="relative bg-white border border-gray-200 rounded p-3 hover:border-blue-300 transition">
+                                    <span class="text-[10px] font-bold text-gray-500 uppercase block mb-1">Diskussion</span>
+                                    <pre class="text-xs text-gray-800 font-mono whitespace-pre-wrap bg-transparent border-none p-0 m-0">Avsluta med en öppen 'Diskussionsfråga' eller ett dilemma som tvingar publiken att applicera sina egna värderingar på ämnet</pre>
+                                    <button class="absolute top-2 right-2 text-gray-400 hover:text-blue-600 p-1" onclick="copyText(this)"><i data-lucide="copy" class="w-4 h-4"></i></button>
+                                </div>
+
+                                <div class="relative bg-white border border-gray-200 rounded p-3 hover:border-blue-300 transition">
+                                    <span class="text-[10px] font-bold text-gray-500 uppercase block mb-1">Takeaways</span>
+                                    <pre class="text-xs text-gray-800 font-mono whitespace-pre-wrap bg-transparent border-none p-0 m-0">Sammanfatta presentationen med en slide kallad '3 Key Takeaways'. Kondensera hela innehållet till endast tre kärnfulla punkter som publiken ska ta med sig.</pre>
+                                    <button class="absolute top-2 right-2 text-gray-400 hover:text-blue-600 p-1" onclick="copyText(this)"><i data-lucide="copy" class="w-4 h-4"></i></button>
+                                </div>
+
+                                <div class="relative bg-white border border-gray-200 rounded p-3 hover:border-blue-300 transition">
+                                    <span class="text-[10px] font-bold text-gray-500 uppercase block mb-1">FAQ</span>
+                                    <pre class="text-xs text-gray-800 font-mono whitespace-pre-wrap bg-transparent border-none p-0 m-0">Avsluta med en kort FAQ-sektion baserad på materialet</pre>
+                                    <button class="absolute top-2 right-2 text-gray-400 hover:text-blue-600 p-1" onclick="copyText(this)"><i data-lucide="copy" class="w-4 h-4"></i></button>
+                                </div>
+
+                                <div class="relative bg-white border border-gray-200 rounded p-3 hover:border-blue-300 transition">
+                                    <span class="text-[10px] font-bold text-gray-500 uppercase block mb-1">Sant eller Falskt</span>
+                                    <pre class="text-xs text-gray-800 font-mono whitespace-pre-wrap bg-transparent border-none p-0 m-0">Avsluta med 'Sant eller Falskt' med 3–5 påståenden baserade på materialet</pre>
+                                    <button class="absolute top-2 right-2 text-gray-400 hover:text-blue-600 p-1" onclick="copyText(this)"><i data-lucide="copy" class="w-4 h-4"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEL 3: ÄMNESLAG (HUVUDAKTIVITET) -->
+        <section id="part3">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="step-circle bg-red-600">3</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Arbete i Ämneslag (Restaurangen)</h2>
+                    <span class="text-sm font-medium text-gray-500">Tid: 90 minuter (1.5 h)</span>
+                </div>
+            </div>
+            
+            <div class="section-card border-l-4 border-red-500">
+                <p class="text-gray-600 mb-6">
+                    Nu lämnar vi teorin och testar verktygen i skarpt läge. Sitt tillsammans i era ämneslag för att kunna bolla idéer och jämföra resultat.
+                </p>
+
+                <div class="space-y-8">
+                    <!-- Steg 1 -->
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">1. Identifiera Centralt Innehåll & Källor</h4>
+                        <p class="text-sm text-gray-700">Välj ett moment ni snart ska undervisa om. Ladda upp Youtube-länkar, PDF:er eller foton på läroboken i en ny Anteckningsbok i NotebookLM.</p>
+                    </div>
+
+                    <!-- Steg 2 -->
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">2. Skapa Presentationer</h4>
+                        <p class="text-sm text-gray-700 mb-2">Använd guiden ovan. Testa att generera tre olika versioner med helt olika stil-prompts (t.ex. Retro, Akvarell eller Futuristisk).</p>
+                    </div>
+
+                    <!-- Steg 3 -->
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-4">3. Skapa Quizar (Två metoder)</h4>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                            <!-- Metod A -->
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <strong class="text-blue-700 block mb-2">Metod A: Snabbkoll (NotebookLM)</strong>
+                                <p class="text-xs text-gray-500 mb-2">Använd det inbyggda verktyget "Studieguide" -> "Quiz" i NotebookLM.</p>
+                                <p class="text-xs text-gray-400 italic">Bra för snabbkoll.</p>
+                            </div>
+
+                            <!-- Metod B -->
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <strong class="text-teal-700 block mb-2">Metod B: <a href="https://www.quizlabbet.se" target="_blank" class="underline hover:text-teal-900">Quizlabbet.se</a></strong>
+                                <p class="text-xs text-gray-500 mb-2">Generera kod med en prompt, importera till Quizlabbet för ett färdigt spel.</p>
+                            </div>
+                        </div>
+
+                        <!-- Super-prompts -->
+                        <h5 class="font-bold text-xs text-gray-500 mb-3 uppercase tracking-wide">Kopiera prompt -> Klistra in i valfri chatbot -> Importera koden:</h5>
+                        
+                        <div class="space-y-2">
+                            <details class="group bg-white rounded border border-gray-200">
+                                <summary class="p-2 font-medium text-gray-700 cursor-pointer text-xs hover:bg-gray-50 flex justify-between">
+                                    Standard Quiz (12 frågor)
+                                    <i data-lucide="chevron-down" class="w-4 h-4 transition group-open:rotate-180"></i>
+                                </summary>
+                                <div class="p-2 border-t border-gray-200 bg-gray-50">
+                                    <pre class="prompt-block text-[10px]">Agera som en expertlärare på gymnasiet. Skapa ett JSON-objekt för ett quiz med 12 frågor om bifogat material. Prioritera nyckelord och korta fraser framför fullständiga meningar. Alla alternativ (rätt och fel) ska ha samma språkliga stil och längd. Felaktiga svar ska vara rimliga missuppfattningar, inga uppenbara "fyllnadsalternativ". Utdataformat: Svara endast med JSON-objektet (inget övrigt prat), strikt enligt denna struktur: {"title": "Titel", "questions": [{"question": "Fråga?", "options": ["Alt 1", "Alt 2", "Alt 3", "Alt 4"], "correctAnswerIndex": 0, "explanation": "Kort förklaring"}]}</pre>
+                                    <button class="mt-2 text-xs text-blue-600 font-bold hover:underline" onclick="copyText(this)">Kopiera prompt</button>
+                                </div>
+                            </details>
+
+                            <details class="group bg-white rounded border border-gray-200">
+                                <summary class="p-2 font-medium text-gray-700 cursor-pointer text-xs hover:bg-gray-50 flex justify-between">
+                                    Sant eller Falskt (12 frågor)
+                                    <i data-lucide="chevron-down" class="w-4 h-4 transition group-open:rotate-180"></i>
+                                </summary>
+                                <div class="p-2 border-t border-gray-200 bg-gray-50">
+                                    <pre class="prompt-block text-[10px]">Agera som en expertlärare på gymnasiet. Skapa ett JSON-objekt för ett quiz med 12 frågor om [ÄMNE]. Frågorna ska vara av typen Sant eller Falskt. Varje fråga ska vara ett påstående. Svarsalternativen MÅSTE vara exakt ["Sant", "Falskt"]. Se till att det rätta svaret varierar slumpmässigt mellan Sant och Falskt. Utdataformat: Svara endast med JSON-objektet (inget övrigt prat), strikt enligt denna struktur: {"title": "Sant eller Falskt", "questions": [{"question": "Påstående?", "options": ["Sant", "Falskt"], "correctAnswerIndex": 0, "explanation": "Kort förklaring"}]}</pre>
+                                    <button class="mt-2 text-xs text-blue-600 font-bold hover:underline" onclick="copyText(this)">Kopiera prompt</button>
+                                </div>
+                            </details>
+
+                            <details class="group bg-white rounded border border-gray-200">
+                                <summary class="p-2 font-medium text-gray-700 cursor-pointer text-xs hover:bg-gray-50 flex justify-between">
+                                    Jeopardy (16 frågor)
+                                    <i data-lucide="chevron-down" class="w-4 h-4 transition group-open:rotate-180"></i>
+                                </summary>
+                                <div class="p-2 border-t border-gray-200 bg-gray-50">
+                                    <pre class="prompt-block text-[10px]">Agera som en expertlärare på gymnasiet. Skapa ett Jeopardy-quiz med exakt 16 frågor om [ÄMNE]. Du ska skapa 4 olika kategorier med 4 frågor i varje kategori. Frågorna i varje kategori ska ha stigande svårighetsgrad. Ordningen i JSON-arrayen är viktig: Först 4 frågor för varje Kategori 1, 2, 3 och 4 (lätt), sedan 4 frågor för varje kategori 1, 2 ,3 och 4 (lite svårare), osv. upp till rad 4. Krav på frågor och svar: Frågan skall ställas som ett påstående. Prioritera nyckelord och korta fraser framför fullständiga meningar. Alla alternativ (rätt och fel) ska ha samma språkliga stil och längd. Felaktiga svar ska vara rimliga missuppfattningar, inga uppenbara "fyllnadsalternativ". Utdataformat: Svara endast med JSON-objektet (inget övrigt prat), strikt enligt denna struktur: {"title": "Jeopardy", "questions": [{"category": "Kategorinamn", "question": "Fråga?", "options": ["Alt 1", "Alt 2", "Alt 3", "Alt 4"], "correctAnswerIndex": 0, "explanation": "Kort förklaring"}]}. Se till att "category"-fältet är korrekt ifyllt för varje fråga.</pre>
+                                    <button class="mt-2 text-xs text-blue-600 font-bold hover:underline" onclick="copyText(this)">Kopiera prompt</button>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEL 4: ÅTERSAMLING -->
+        <section id="part4">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="step-circle bg-green-600">4</div>
+                <h2 class="text-3xl font-bold text-gray-900">Återsamling</h2>
+            </div>
+            <div class="section-card bg-green-50 border-green-200">
+                 <div class="flex justify-between items-start mb-2">
+                    <div>
+                        <span class="badge bg-green-200 text-green-800 mb-2">Tidsåtgång: 10 min</span>
+                        <h3 class="text-xl font-bold text-green-900">Reflektion & Nästa steg</h3>
+                    </div>
+                </div>
+                <p class="text-green-800 text-sm">
+                    Samla ihop gruppen. Låt några lag visa upp vad de skapat (t.ex. en slide med en unik stil eller ett svårt quiz). Diskutera vad som fungerade bra och vad som var utmanande.
+                </p>
+            </div>
+        </section>
+
+        <!-- BONUS: MATRISER -->
+        <section id="bonus" class="opacity-80 hover:opacity-100 transition">
+             <div class="section-card bg-yellow-50 border-yellow-200 p-4">
+                <h3 class="text-sm font-bold text-yellow-900 mb-2 flex items-center">
+                    <i data-lucide="star" class="w-4 h-4 mr-2"></i> Bonus: Matris-generatorn
+                </h3>
+                <p class="text-xs text-yellow-800 mb-2">Behöver du en bedömningsmatris? Kopiera denna prompt:</p>
+                <div class="relative">
+                    <pre class="prompt-block bg-white border-yellow-400 text-[10px] p-2">Skapa en bedömningsmatris för uppgiften: [BESKRIV UPPGIFT]. Nivåer: E, C, A. Formatera som en tabell. Språket ska vara riktat till eleven (Du-tilltal) och vara konkret.</pre>
+                    <button class="absolute top-1 right-1 p-1 hover:bg-gray-100 rounded transition" title="Kopiera" onclick="copyText(this)">
+                        <i data-lucide="copy" class="w-3 h-3"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center py-12 text-gray-400 text-sm border-t border-gray-200 mt-12">
+            <p>Gymnasielärare Workshop | Fokus: Praktisk Nytta</p>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        lucide.createIcons();
+
+        // Scroll Progress
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-progress").style.width = scrolled + "%";
+        };
+
+        // Copy Function with Fallback
+        function copyText(btn) {
+            let target = btn.previousElementSibling;
+            if (!target || target.tagName !== 'PRE') target = btn.parentElement.querySelector('pre');
+            
+            if (target) {
+                const text = target.innerText;
+                
+                // Fallback function
+                const fallbackCopy = (text) => {
+                    const textArea = document.createElement("textarea");
+                    textArea.value = text;
+                    textArea.style.position = "fixed"; 
+                    textArea.style.left = "-9999px";
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    
+                    try {
+                        document.execCommand('copy');
+                        showSuccess(btn);
+                    } catch (err) {
+                        console.error('Fallback: Oops, unable to copy', err);
+                    }
+                    
+                    document.body.removeChild(textArea);
+                };
+
+                // Success visual feedback
+                const showSuccess = (button) => {
+                    const originalHTML = button.innerHTML;
+                    button.innerHTML = '<i data-lucide="check" class="w-3 h-3 text-green-600"></i>';
+                    lucide.createIcons();
+                    setTimeout(() => {
+                        button.innerHTML = originalHTML;
+                        lucide.createIcons();
+                    }, 2000);
+                };
+
+                // Try modern API first, then fallback
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        showSuccess(btn);
+                    }).catch(err => {
+                        // If blocked (e.g. in iframe), use fallback
+                        fallbackCopy(text);
+                    });
+                } else {
+                    fallbackCopy(text);
+                }
+            }
+        }
+
+        // Chart
+        const ctx = document.getElementById('workshopChart').getContext('2d');
+        const workshopChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Intro & Forskning (10m)', 'NotebookLM (10m)', 'Ämneslag (90m)', 'Återsamling (10m)'],
+                datasets: [{
+                    data: [10, 10, 90, 10],
+                    backgroundColor: ['#1f2937', '#2563eb', '#dc2626', '#16a34a'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false } // Dölj legend för kompaktare look
+                },
+                cutout: '75%'
+            }
+        });
+    </script>
+</body>
+</html>
